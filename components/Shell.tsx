@@ -8,7 +8,7 @@ const navigation = [
   { href: "/", label: "Discover" },
   { href: "/ai", label: "NextUp AI" },
   { href: "/newsportal", label: "NewsPortal" },
-  { href: "/add", label: "Add subscription" },
+  { href: "/premium", label: "Exam Pass ₹99" },
   { href: "/groups", label: "Groups" },
   { href: "/saved", label: "Saved" },
   { href: "/admin", label: "Admin" },
@@ -17,6 +17,7 @@ const navigation = [
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const purchasePage = ["/premium", "/add", "/discover", "/auth", "/refund"].some((path) => pathname.startsWith(path));
   return (
     <div className={`shell${pathname.startsWith("/add") ? " subscription-shell" : ""}`}>
       <a className="skip-link" href="#main-content">Skip to content</a>
@@ -36,7 +37,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <div id="main-content">{children}</div>
-      <div className="demo-badge" role="status"><i /> Pilot workspace · source review enabled</div>
+      {!purchasePage && <div className="demo-badge" role="status"><i /> Pilot workspace · source review enabled</div>}
     </div>
   );
 }

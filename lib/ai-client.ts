@@ -74,7 +74,7 @@ async function readJson(response: Response) {
   const text = await response.text();
   if (!response.ok) throw new Error(`provider returned ${response.status}`);
   try {
-    return JSON.parse(text) as Record<string, any>;
+    return JSON.parse(text) as { choices?: { message?: { content?: unknown } }[]; candidates?: { content?: { parts?: { text?: string }[] } }[] };
   } catch {
     throw new Error("provider returned invalid JSON");
   }

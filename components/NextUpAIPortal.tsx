@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 type Provider = {
   name: string;
@@ -79,7 +80,7 @@ export function NextUpAIPortal({ initialStatus }: { initialStatus: AIStatus }) {
         <span className="eyebrow">NextUp AI · resilient opportunity intelligence</span>
         <h1>Turn noisy forwards into your next move.</h1>
         <p className="hero-copy">Paste an opportunity message and NextUp AI structures the title, deadline, eligibility, and action points for review. Four providers stand behind the same request so one outage does not stop your workflow.</p>
-        <div className="ai-hero-actions"><a className="button button-primary" href="#extract">Extract an opportunity ↓</a><a className="button button-secondary" href="/">Browse Discover</a></div>
+        <div className="ai-hero-actions"><a className="button button-primary" href="#extract">Extract an opportunity ↓</a><Link className="button button-secondary" href="/">Browse Discover</Link></div>
       </div>
       <aside className="ai-orbit-card"><div className="ai-orbit-mark">✦</div><span className="eyebrow">Fallback mesh</span><strong>{status.configuredCount} providers ready</strong><p>{status.order.map((name) => providerLabels[name] || name).join(" → ")}</p><small>Provider secrets stay server-side. Every generated draft still requires review.</small></aside>
     </section>

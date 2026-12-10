@@ -99,3 +99,9 @@ Optional NewsPortal environment variables are listed in `.env.example`: `NEWS_RS
 ## Data and trust model
 
 Opportunities require review before publication. Published listings retain their source and verification state. The application does not scrape personal WhatsApp accounts; future WhatsApp ingestion should use a dedicated official WhatsApp Business integration.
+
+## Exam Pass payments
+
+The one-time ₹99 Exam Pass is available at `/premium`; `/add` and `/discover` use the same offer. Purchases require a verified account, server-confirmed captured payment and private Supabase storage. Checkout defaults to disabled.
+
+Run `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` and `npm run test:e2e` before deployment. `npm run payments:check` validates deployment prerequisites without creating a charge. See [the Razorpay launch runbook](docs/RAZORPAY_LAUNCH.md) for the additive migration, private content publication, test and live configuration, webhook setup and remaining launch gates.

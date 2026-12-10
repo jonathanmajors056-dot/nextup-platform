@@ -1,7 +1,7 @@
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
 
-type LimitName = "submissions" | "adminSession" | "saves" | "locations" | "adminSync";
+type LimitName = "submissions" | "adminSession" | "saves" | "locations" | "adminSync" | "paymentOrders" | "paymentReads" | "paymentDownloads" | "paymentAdmin";
 
 const limits: Record<LimitName, { requests: number; window: Parameters<typeof Ratelimit.slidingWindow>[1] }> = {
   submissions: { requests: 10, window: "1 h" },
@@ -9,6 +9,10 @@ const limits: Record<LimitName, { requests: number; window: Parameters<typeof Ra
   saves: { requests: 60, window: "1 h" },
   locations: { requests: 30, window: "1 h" },
   adminSync: { requests: 5, window: "1 h" },
+  paymentOrders: { requests: 5, window: "1 m" },
+  paymentReads: { requests: 30, window: "1 m" },
+  paymentDownloads: { requests: 30, window: "1 m" },
+  paymentAdmin: { requests: 60, window: "1 m" },
 };
 
 function configured() {
@@ -34,7 +38,7 @@ export async function enforceRateLimit(request: Request, name: LimitName, suffix
     const redis = Redis.fromEnv();
     const config = limits[name];
     const limiter = new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(config.requests, config.window), analytics: true, prefix: `nextup:${name}` });
-    const result = await limiter.limit(identity(request, suffix ?? name));
+    const result = await limiter.limit(name.startsWith("payment") && suffix ? `account:${suffix}` : identity(request, suffix ?? name));
     if (result.success) return null;
     const retryAfter = Math.max(1, Math.ceil((result.reset - Date.now()) / 1000));
     return Response.json({ error: "Too many requests. Please try again later." }, { status: 429, headers: { "Retry-After": String(retryAfter) } });

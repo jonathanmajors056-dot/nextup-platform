@@ -19,6 +19,7 @@ export function AdminConsole({ initialReview, initialProviders }: { initialRevie
     const response = await fetch("/api/admin/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: adminKey }) });
     const data = await response.json().catch(() => ({}));
     setSessionMessage(response.ok ? "Admin controls unlocked for this browser session." : data.error || "Could not unlock admin controls.");
+    if (response.ok) { setAdminKey(""); window.location.reload(); }
     if (response.ok) setAdminKey("");
   }
 

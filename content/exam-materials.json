@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dbatu-m2-60",
+    "title": "Engineering Mathematics II 60 Question Bank",
+    "subject": "DBATU first year M2",
+    "description": "60 original practice questions across all five units of the affiliated-college syllabus. Questions only.",
+    "file": "dbatu-first-year-engineering-mathematics-II-60-question-bank.pdf",
+    "preview_questions": [
+      "Represent z = -1 + i√3 on an Argand diagram. Find its modulus, principal argument and polar form. Take the principal argument in (-π, π].",
+      "State De Moivre’s theorem for integer powers, without proof. Use it to evaluate (1 + i)12 in Cartesian form.",
+      "Find all four roots of z4 = -16 using De Moivre’s theorem. Plot the roots and describe their geometrical arrangement."
+    ]
+  },
+  {
+    "id": "dbatu-physics-60",
+    "title": "Engineering Physics 60 Question Bank",
+    "subject": "DBATU first year Physics",
+    "description": "60 original syllabus-aligned questions for first-year revision. Questions only.",
+    "file": "dbatu-first-year-engineering-physics-60-question-bank.pdf",
+    "preview_questions": [
+      "Distinguish between an echo and reverberation. Define reverberation time and explain why excessive reverberation reduces speech intelligibility.",
+      "Define the sound absorption coefficient and equivalent absorption area. How is the total absorption of a hall calculated from its different surfaces?",
+      "Derive Sabine’s formula for reverberation time. State its assumptions and explain the meaning and SI units of every quantity in the formula."
+    ]
+  },
+  {
+    "id": "dbatu-chemistry-60",
+    "title": "Engineering Chemistry 60 Question Bank",
+    "subject": "DBATU first year Chemistry",
+    "description": "60 original syllabus-aligned questions for first-year revision. Questions only.",
+    "file": "dbatu-first-year-engineering-chemistry-60-question-bank.pdf",
+    "preview_questions": [
+      "Distinguish hard water from soft water. Explain temporary and permanent hardness and describe two disadvantages of hard water in boilers or domestic use.",
+      "A 100 mL water sample requires 18.0 mL of 0.0100 M EDTA for titration. Calculate its total hardness in mg/L as CaCO3. Use molar mass CaCO3 = 100.09 g/mol and assume a 1:1 EDTA-to-hardness-ion mole ratio.",
+      "A water sample contains 80 mg/L Ca2+ and 36 mg/L Mg2+. Calculate total hardness in mg/L as CaCO3 using factors 100.09/40.08 for calcium and 100.09/24.31 for magnesium."
+    ]
+  },
+  {
+    "id": "dbatu-communication-60",
+    "title": "Communication Skills 60 Question Bank",
+    "subject": "DBATU first year Communication Skills",
+    "description": "60 original practice questions covering communication and language skills. Questions only.",
+    "file": "dbatu-first-year-communication-skills-60-question-bank.pdf",
+    "preview_questions": [
+      "Define communication and explain its basic process using sender, encoding, message, channel, receiver, decoding, feedback and context.",
+      "Distinguish formal and informal communication. Give one suitable workplace example of each.",
+      "Explain the major functions of communication in an engineering organization. Illustrate how communication supports coordination, decision-making and relationships."
+    ]
+  }
+]

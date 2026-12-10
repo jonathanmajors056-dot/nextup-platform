@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export function AuthForm({ enabled }: { enabled: boolean }) {
-  const [mode, setMode] = useState<"sign-in" | "sign-up">("sign-in");
+  const [mode, setMode] = useState<"sign-in" | "sign-up" | "email-link">("email-link");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -23,11 +23,15 @@ export function AuthForm({ enabled }: { enabled: boolean }) {
     const client = createSupabaseBrowserClient();
     if (!client) return setMessage("Authentication is not configured on this deployment yet.");
     setBusy(true); setMessage("");
-    const result = mode === "sign-in" ? await client.auth.signInWithPassword({ email, password }) : await client.auth.signUp({ email, password });
+    const rawNext = new URLSearchParams(window.location.search).get("next");
+    const next = rawNext && /^\/(?!\/)/.test(rawNext) && !/[\\\r\n]/.test(rawNext) ? rawNext : "/";
+    const emailRedirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
+    const result = mode === "email-link" ? await client.auth.signInWithOtp({ email, options: { emailRedirectTo } }) : mode === "sign-in" ? await client.auth.signInWithPassword({ email, password }) : await client.auth.signUp({ email, password, options: { emailRedirectTo } });
     setBusy(false);
     if (result.error) return setMessage(result.error.message);
+    if (mode === "email-link") return setMessage("Check your email for a secure sign-in link. Open it in this browser to return to your purchase.");
     if (mode === "sign-up" && !result.data.session) return setMessage("Account created. Check your email to confirm access, then sign in.");
-    window.location.assign("/");
+    window.location.assign(next);
   }
 
   async function signOut() {
@@ -41,9 +45,10 @@ export function AuthForm({ enabled }: { enabled: boolean }) {
 
   return <form className="auth-form" onSubmit={submit}>
     <div className="field-group"><label htmlFor="auth-email">Email</label><input className="field" id="auth-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required /></div>
-    <div className="field-group"><label htmlFor="auth-password">Password</label><input className="field" id="auth-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === "sign-in" ? "current-password" : "new-password"} minLength={6} required /></div>
-    <button className="button button-primary" disabled={busy}>{busy ? "Working…" : mode === "sign-in" ? "Sign in" : "Create account"}</button>
+    {mode !== "email-link" && <div className="field-group"><label htmlFor="auth-password">Password</label><input className="field" id="auth-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === "sign-in" ? "current-password" : "new-password"} minLength={8} required /></div>}
+    <button className="button button-primary" disabled={busy}>{busy ? "Working…" : mode === "email-link" ? "Email me a sign-in link" : mode === "sign-in" ? "Sign in" : "Create account"}</button>
     {message && <p className="action-error" role="status">{message}</p>}
     <button className="auth-switch" type="button" onClick={() => { setMode(mode === "sign-in" ? "sign-up" : "sign-in"); setMessage(""); }}>{mode === "sign-in" ? "Need an account? Create one" : "Already have an account? Sign in"}</button>
+    {mode !== "email-link" && <button className="auth-switch" type="button" onClick={() => { setMode("email-link"); setMessage(""); }}>Use an email link instead</button>}
   </form>;
 }

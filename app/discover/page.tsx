@@ -1,1 +1,1 @@
-export { default } from "../add/page";
+export { default, dynamic, metadata } from "../premium/page";
